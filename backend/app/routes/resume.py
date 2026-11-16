@@ -1,5 +1,6 @@
 
 from fastapi import APIRouter, UploadFile, File, HTTPException
+from app.skill_extractor import extract_skills, get_total_skills
 
 from app.parser import extract_resume_text
 
@@ -35,15 +36,20 @@ async def upload_resume(file: UploadFile = File(...)):
                 detail="File size must not exceed 5 MB."
             )
 
+        
         extracted_text = extract_resume_text(
             file.filename,
             file_bytes
         )
 
+        skills = extract_skills(extracted_text)
+
         return {
             "filename": file.filename,
-            "message": "Resume uploaded and processed successfully!",
-            "extracted_text": extracted_text
+            "message": "Resume analyzed successfully!",
+            "extracted_text": extracted_text,
+            "extracted_skills": skills,
+            "total_skills": get_total_skills(skills)
         }
 
     except ValueError as error:
