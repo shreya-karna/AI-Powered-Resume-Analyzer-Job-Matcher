@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from app.routes.job import router as job_router
 from app.routes.resume import router as resume_router
 
 app = FastAPI(
@@ -23,3 +24,4 @@ def health_check():
 
 
 app.include_router(resume_router)
+app.include_router(job_router)
