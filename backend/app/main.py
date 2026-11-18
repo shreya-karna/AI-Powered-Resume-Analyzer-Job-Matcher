@@ -2,6 +2,9 @@
 from fastapi import FastAPI
 from app.routes.job import router as job_router
 from app.routes.resume import router as resume_router
+from app.routes.matching import router as matching_router
+from app.routes.skill_gap import router as skill_gap_router
+from app.routes.recommendations import router as recommendations_router
 
 app = FastAPI(
     title="AI Resume Analyzer",
@@ -25,3 +28,6 @@ def health_check():
 
 app.include_router(resume_router)
 app.include_router(job_router)
+app.include_router(matching_router)
+app.include_router(skill_gap_router)
+app.include_router(recommendations_router)
