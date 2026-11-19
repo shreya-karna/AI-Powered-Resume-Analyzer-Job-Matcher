@@ -1,8 +1,13 @@
 
-from fastapi import APIRouter, UploadFile, File, HTTPException
-from app.skill_extractor import extract_skills, get_total_skills
+import json
+
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
+from sqlalchemy.orm import Session
 
 from app.parser import extract_resume_text
+from app.skill_extractor import extract_skills, get_total_skills
+from app.database.connection import get_db
+from app.database.models import ResumeAnalysis
 
 router = APIRouter(
     prefix="/resume",
@@ -11,7 +16,10 @@ router = APIRouter(
 
 
 @router.post("/upload")
-async def upload_resume(file: UploadFile = File(...)):
+async def upload_resume(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db)
+):
 
     allowed_extensions = (".pdf", ".docx")
 
@@ -36,7 +44,6 @@ async def upload_resume(file: UploadFile = File(...)):
                 detail="File size must not exceed 5 MB."
             )
 
-        
         extracted_text = extract_resume_text(
             file.filename,
             file_bytes
@@ -44,24 +51,38 @@ async def upload_resume(file: UploadFile = File(...)):
 
         skills = extract_skills(extracted_text)
 
+        resume_record = ResumeAnalysis(
+            filename=file.filename,
+            resume_text=extracted_text,
+            extracted_skills=json.dumps(skills)
+        )
+
+        db.add(resume_record)
+        db.commit()
+        db.refresh(resume_record)
+
         return {
+            "message": "Resume analyzed and saved successfully!",
+            "resume_id": resume_record.id,
             "filename": file.filename,
-            "message": "Resume analyzed successfully!",
             "extracted_text": extracted_text,
             "extracted_skills": skills,
             "total_skills": get_total_skills(skills)
         }
 
     except ValueError as error:
+        db.rollback()
         raise HTTPException(status_code=400, detail=str(error))
 
     except HTTPException:
+        db.rollback()
         raise
 
     except Exception:
+        db.rollback()
         raise HTTPException(
             status_code=500,
-            detail="Unable to process the uploaded resume."
+            detail="Unable to process and save the uploaded resume."
         )
 
     finally:

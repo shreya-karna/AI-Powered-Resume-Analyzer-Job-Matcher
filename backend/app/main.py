@@ -5,6 +5,9 @@ from app.routes.resume import router as resume_router
 from app.routes.matching import router as matching_router
 from app.routes.skill_gap import router as skill_gap_router
 from app.routes.recommendations import router as recommendations_router
+from app.database.connection import engine, Base
+from app.database import models
+from app.routes.history import router as history_router
 
 app = FastAPI(
     title="AI Resume Analyzer",
@@ -12,6 +15,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def home():
@@ -31,3 +35,4 @@ app.include_router(job_router)
 app.include_router(matching_router)
 app.include_router(skill_gap_router)
 app.include_router(recommendations_router)
+app.include_router(history_router)
