@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI
 from app.routes.job import router as job_router
 from app.routes.resume import router as resume_router
@@ -8,11 +7,20 @@ from app.routes.recommendations import router as recommendations_router
 from app.database.connection import engine, Base
 from app.database import models
 from app.routes.history import router as history_router
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="AI Resume Analyzer",
     description="AI-powered Resume Analysis and Job Matching System",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 Base.metadata.create_all(bind=engine)

@@ -18,6 +18,7 @@ import {
 
 import "./App.css";
 import Dashboard from "./components/pages/Dashboard.jsx";
+import ResumeAnalyzer from "./components/pages/ResumeAnalyzer.jsx";
 
 const navigation = [
   { label: "Overview", icon: LayoutDashboard },
@@ -157,13 +158,13 @@ function App() {
           >
 {activePage === "Overview" ? (
   <Dashboard />
+) : activePage === "Resume Analyzer" ? (
+  <ResumeAnalyzer />
 ) : (
   <div className="placeholder-area">
     <Sparkles size={30} />
     <h2>{activePage} is coming together.</h2>
-    <p>
-      We're building this section of Careerly next.
-    </p>
+    <p>We're building this section of Careerly next.</p>
   </div>
 )}
           </motion.section>

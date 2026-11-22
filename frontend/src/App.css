@@ -710,3 +710,261 @@ button {
     padding: 19px;
   }
 }
+
+
+/* Resume Analyzer */
+
+.resume-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.resume-heading {
+  margin-bottom: 30px;
+}
+
+.resume-heading h2 {
+  margin: 10px 0;
+  color: #252d29;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.resume-heading p {
+  color: #858b85;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.upload-panel {
+  background: #fff;
+  border: 1px dashed #c9d5ce;
+  border-radius: 12px;
+  padding: 55px 25px;
+  text-align: center;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.upload-panel.dragging {
+  border-color: #527568;
+  background: #f1f6f2;
+}
+
+.upload-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #edf3ef;
+  color: #527568;
+}
+
+.upload-panel h3 {
+  color: #252d29;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.upload-panel > p {
+  color: #858b85;
+  font-size: 13px;
+}
+
+.upload-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 23px;
+  background: #527568;
+  color: white;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.upload-button:hover {
+  background: #405f53;
+  transform: translateY(-2px);
+}
+
+.upload-hint {
+  display: block;
+  margin-top: 17px;
+  color: #a0a59f;
+  font-size: 11px;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: 430px;
+  margin: 25px auto 0;
+  padding: 14px;
+  background: #f8f7f3;
+  border: 1px solid #e8e6df;
+  border-radius: 9px;
+  color: #527568;
+  text-align: left;
+}
+
+.selected-file-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.selected-file-info strong {
+  overflow: hidden;
+  color: #252d29;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.selected-file-info span {
+  color: #929891;
+  font-size: 11px;
+}
+
+.remove-file {
+  border: none;
+  background: transparent;
+  color: #858b85;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.analyze-button {
+  display: block;
+  margin: 25px auto 0;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 7px;
+  background: #527568;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.analyze-button:hover:not(:disabled) {
+  background: #405f53;
+  transform: translateY(-2px);
+}
+
+.analyze-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.resume-error {
+  margin-top: 18px;
+  color: #b65e4d !important;
+  font-size: 13px;
+}
+
+.analysis-result {
+  margin-top: 25px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e8e6df;
+  border-radius: 12px;
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #527568;
+}
+
+.result-heading h3 {
+  color: #252d29;
+  font-size: 16px;
+}
+
+.result-heading p {
+  margin-top: 5px;
+  color: #858b85;
+  font-size: 12px;
+}
+
+.analysis-result h4 {
+  margin: 25px 0 13px;
+  color: #252d29;
+  font-size: 13px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-tags span {
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: #edf3ef;
+  color: #527568;
+  font-size: 12px;
+}
+
+.privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+  color: #929891;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .resume-heading h2 {
+    font-size: 24px;
+  }
+
+  .upload-panel {
+    padding: 40px 16px;
+  }
+}
+
+
+.skill-count {
+  margin-left: 10px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #edf3ef;
+  color: #527568;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.skill-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.skill-category h5 {
+  margin-bottom: 11px;
+  color: #68736b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.skill-category .skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
